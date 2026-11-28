@@ -35,7 +35,7 @@ header {
   font-weight: bold;
 }
 
-.logo span {
+.logo span, .hero h1 span {
   color: #e32636;
 }
 
@@ -53,10 +53,6 @@ nav a {
 
 .hero h1 {
   font-size: clamp(32px, 6vw, 52px);
-}
-
-.hero h1 span {
-  color: #e32636;
 }
 
 .hero p {
@@ -216,7 +212,6 @@ footer {
 </footer>
 
 <script>
-
 const marcas = [
 "Toyota",
 "Honda",
@@ -245,7 +240,7 @@ const marcas = [
 
 let marcaActual = "";
 
-const telefono = "50200000000";
+const telefono = "50247393340";
 
 function mostrarMarcas(lista) {
   const contenedor = document.getElementById("listaMarcas");
@@ -261,9 +256,7 @@ function mostrarMarcas(lista) {
 }
 
 function filtrarMarcas() {
-  const texto = document
-    .getElementById("buscar")
-    .value.toLowerCase();
+  const texto = document.getElementById("buscar").value.toLowerCase();
 
   const filtradas = marcas.filter(marca =>
     marca.toLowerCase().includes(texto)
@@ -275,11 +268,8 @@ function filtrarMarcas() {
 function seleccionarMarca(marca) {
   marcaActual = marca;
 
-  document.getElementById("marcaSeleccionada")
-    .textContent = marca;
-
-  document.getElementById("catalogo")
-    .classList.remove("oculto");
+  document.getElementById("marcaSeleccionada").textContent = marca;
+  document.getElementById("catalogo").classList.remove("oculto");
 
   document.getElementById("catalogo")
     .scrollIntoView({behavior:"smooth"});
@@ -308,7 +298,6 @@ function consultarGeneral() {
 }
 
 mostrarMarcas(marcas);
-
 </script>
 
 </body>
