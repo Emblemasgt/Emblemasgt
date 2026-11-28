@@ -1,5 +1,5 @@
 
-# 🚗 EMBLEMAS GT
+#  EMBLEMAS GT
 
 ¡Bienvenido a Emblemas GT!
 
