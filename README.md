@@ -1,16 +1,20 @@
 
+# 🚗 EMBLEMAS GT
 
-<!--
-**Emblemasgt/Emblemasgt** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+¡Bienvenido a Emblemas GT!
 
-Here are some ideas to get you started:
+Tienda online de accesorios para vehículos en Guatemala.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 🛒 Productos
+- Emblemas para vehículos
+- Luces
+- Accesorios para carros
+- Decoración automotriz
+
+## 📦 Información
+Consulta nuestros productos, precios y disponibilidad.
+
+## 📍 Ubicación
+Guatemala 🇬🇹
+
+© 2026 EMBLEMAS GT
