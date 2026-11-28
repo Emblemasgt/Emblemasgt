@@ -476,10 +476,18 @@ anioInput.addEventListener("input", actualizarFoto);
 
 let solicitudFoto = 0;
 
+function normalizar(texto){
+  return texto.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]/g,"");
+}
+
 async function actualizarFoto(){
   const marca = marcaSelect.value;
   const modelo = modeloSelect.value;
   const anio = anioInput.value;
+
   const titulo = document.getElementById("tituloAuto");
   const estado = document.getElementById("estadoFoto");
 
@@ -496,19 +504,18 @@ async function actualizarFoto(){
   }
 
   titulo.textContent = `${marca} ${modelo} ${anio || ""}`;
-  estado.textContent = "Buscando fotografía del vehículo...";
-
-  const busqueda = `${anio || ""} ${marca} ${modelo} car`;
+  estado.textContent = "Buscando fotografía exacta...";
 
   try{
-    const url =
-      "https://commons.wikimedia.org/w/api.php?" +
+    const busqueda = `"${marca} ${modelo}" ${anio || ""} car`;
+
+    const url = "https://commons.wikimedia.org/w/api.php?" +
       new URLSearchParams({
         action:"query",
         generator:"search",
         gsrsearch:busqueda,
         gsrnamespace:"6",
-        gsrlimit:"10",
+        gsrlimit:"30",
         prop:"imageinfo",
         iiprop:"url",
         iiurlwidth:"1000",
@@ -523,42 +530,58 @@ async function actualizarFoto(){
 
     const paginas = Object.values(datos.query?.pages || {});
 
-    const imagen = paginas.find(p =>
-      p.imageinfo &&
-      /\.(jpg|jpeg|png|webp)/i.test(p.title)
-    );
+    const marcaNormal = normalizar(marca);
+    const modeloNormal = normalizar(modelo);
 
-    if(imagen){
-      const imagenUrl =
-        imagen.imageinfo[0].thumburl ||
-        imagen.imageinfo[0].url;
+    const resultados = paginas.filter(p=>{
+      const nombre = normalizar(p.title);
 
-      foto.onload = () => {
-        if(actual !== solicitudFoto) return;
-        foto.style.display = "block";
-        placeholder.style.display = "none";
-        estado.textContent =
-          "Imagen ilustrativa. Confirma el año y la versión del vehículo.";
-      };
+      return nombre.includes(marcaNormal) &&
+             nombre.includes(modeloNormal) &&
+             p.imageinfo?.[0]?.thumburl;
+    });
 
-      foto.onerror = () => {
-        if(actual !== solicitudFoto) return;
-        foto.style.display = "none";
-        placeholder.style.display = "flex";
-        estado.textContent =
-          "No encontramos una fotografía disponible.";
-      };
+    resultados.sort((a,b)=>{
+      const aNombre = normalizar(a.title);
+      const bNombre = normalizar(b.title);
 
-      foto.src = imagenUrl;
-    }else{
+      const aAnio = anio && aNombre.includes(anio) ? 1 : 0;
+      const bAnio = anio && bNombre.includes(anio) ? 1 : 0;
+
+      return bAnio-aAnio;
+    });
+
+    if(!resultados.length){
       estado.textContent =
-        "No encontramos una fotografía disponible para este modelo.";
+        "No encontramos una fotografía identificada con ese vehículo. No mostraremos otro modelo por error.";
+      return;
     }
+
+    const imagen = resultados[0].imageinfo[0].thumburl;
+
+    foto.onload = ()=>{
+      if(actual !== solicitudFoto) return;
+
+      foto.style.display = "block";
+      placeholder.style.display = "none";
+      estado.textContent =
+        "Fotografía encontrada. Verifica la versión y el año.";
+    };
+
+    foto.onerror = ()=>{
+      if(actual !== solicitudFoto) return;
+
+      foto.style.display = "none";
+      placeholder.style.display = "flex";
+      estado.textContent = "No se pudo cargar esta fotografía.";
+    };
+
+    foto.src = imagen;
 
   }catch(error){
     if(actual !== solicitudFoto) return;
-    estado.textContent =
-      "No se pudo cargar la fotografía. Revisa tu conexión.";
+
+    estado.textContent = "Error al buscar la fotografía.";
   }
 }
 
