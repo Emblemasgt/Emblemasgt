@@ -7,14 +7,12 @@ Tienda online de accesorios para vehículos en Guatemala.
 
 ## 🛒 Productos
 - Emblemas para vehículos
-- Luces
-- Accesorios para carros
-- Decoración automotriz
 
 ## 📦 Información
 Consulta nuestros productos, precios y disponibilidad.
 
 ## 📍 Ubicación
-Guatemala 🇬🇹
+Guatemala 🇬🇹 
+1era avenida 19-35 zona 3 capital 
 
 © 2026 EMBLEMAS GT
