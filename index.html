@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMBLEMAS GT | Emblemas automotrices</title>
+<title>EMBLEMAS GT | Tienda automotriz</title>
 
 <style>
 * {
@@ -13,72 +13,90 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: #101010;
+  background: #090a0d;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: #080808;
-  padding: 20px 6%;
+  background: rgba(5,5,8,.97);
+  padding: 22px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
-  border-bottom: 2px solid #e32636;
+  border-bottom: 1px solid #e32636;
+  box-shadow: 0 3px 25px #e3263620;
 }
 
 .logo {
   font-size: 27px;
-  font-weight: bold;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.logo span, .hero h1 span {
-  color: #e32636;
+.logo span, .hero span {
+  color: #ff263b;
 }
 
 nav a {
-  color: white;
+  color: #ddd;
   text-decoration: none;
-  margin: 8px;
+  margin: 10px;
+  font-size: 14px;
+  transition: .3s;
 }
+
+nav a:hover { color: #ff263b; }
 
 .hero {
   text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(135deg,#292929,#080808);
+  padding: 110px 20px;
+  background:
+  radial-gradient(ellipse at center,#4b1018 0%,#171014 40%,#08090d 80%);
+  border-bottom: 1px solid #e3263640;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 6vw, 52px);
+  font-size: clamp(38px,7vw,68px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px #e3263660;
 }
 
 .hero p {
   color: #ccc;
-  margin: 18px 0 25px;
+  margin: 20px 0 30px;
+  font-size: 16px;
 }
 
 .btn {
   display: inline-block;
-  background: #e32636;
+  background: linear-gradient(135deg,#ff263b,#a90018);
   color: white;
-  padding: 13px 23px;
+  padding: 13px 22px;
   border-radius: 6px;
   text-decoration: none;
+  font-weight: bold;
   border: none;
   cursor: pointer;
-  font-weight: bold;
+  transition: .3s;
 }
 
-section {
-  padding: 55px 7%;
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #e3263660;
 }
+
+section { padding: 65px 7%; }
 
 h2 {
   text-align: center;
   margin-bottom: 30px;
+  letter-spacing: 1px;
 }
 
 .busqueda {
@@ -86,73 +104,162 @@ h2 {
   margin: 0 auto 35px;
 }
 
-.busqueda input {
+input {
   width: 100%;
-  padding: 15px;
-  border-radius: 7px;
-  border: 1px solid #555;
-  background: #202020;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #17191f;
   color: white;
   font-size: 16px;
+  outline: none;
 }
+
+input:focus { border-color: #ff263b; }
 
 .marcas {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 14px;
 }
 
 .marca {
-  background: #202020;
-  border: 1px solid #383838;
+  padding: 22px 10px;
+  background: linear-gradient(145deg,#20232a,#111318);
   color: white;
-  padding: 23px 10px;
+  border: 1px solid #343740;
   border-radius: 9px;
-  font-size: 17px;
   cursor: pointer;
+  font-size: 16px;
   font-weight: bold;
+  transition: .3s;
 }
 
-.marca:hover {
-  border-color: #e32636;
-  background: #292020;
+.marca:hover, .marca.activa {
+  border-color: #ff263b;
+  background: #32151b;
+  transform: translateY(-3px);
 }
 
 .catalogo {
-  background: #181818;
+  background: #101217;
+  border-top: 1px solid #282b33;
+}
+
+#nombreMarca {
   text-align: center;
+  color: #ff263b;
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
-.catalogo p {
-  color: #ccc;
-  margin-bottom: 20px;
-}
-
-#marcaSeleccionada {
-  color: #e32636;
-  margin-bottom: 20px;
-}
-
-.contacto {
+.descripcion {
   text-align: center;
-  background: #202020;
+  color: #aaa;
+  margin-bottom: 35px;
 }
 
-.contacto p {
-  color: #ccc;
-  margin-bottom: 25px;
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
 }
 
-footer {
-  background: #080808;
+.producto {
+  background: linear-gradient(145deg,#22252c,#121419);
+  border: 1px solid #343740;
+  border-radius: 12px;
+  overflow: hidden;
   text-align: center;
-  padding: 25px;
-  color: #999;
+  padding-bottom: 22px;
+  transition: .3s;
+}
+
+.producto:hover {
+  border-color: #e32636;
+  transform: translateY(-5px);
+}
+
+.producto img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #252525;
+}
+
+.producto h3 { margin: 16px 8px; }
+
+.producto p {
+  color: #bbb;
+  margin-bottom: 17px;
   font-size: 14px;
 }
 
-.oculto {
-  display: none;
+.producto .btn { font-size: 12px; }
+
+.oculto { display: none; }
+
+/* CONTACTO Y QR */
+
+.contacto {
+  text-align: center;
+  background:
+  radial-gradient(ellipse at center,#391018,#111217 65%,#090a0d);
+  border-top: 1px solid #e3263650;
+  border-bottom: 1px solid #e3263650;
+}
+
+.contacto h2 {
+  font-size: 30px;
+}
+
+.contacto .subtitulo {
+  color: #bbb;
+  margin-bottom: 30px;
+}
+
+.telefono {
+  font-size: clamp(30px,6vw,48px);
+  color: #ff263b;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 20px 0;
+  text-shadow: 0 0 25px #ff263b55;
+}
+
+.qr-contenedor {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  display: inline-block;
+  margin: 20px auto;
+  box-shadow: 0 0 30px #ff263b40;
+}
+
+.qr-contenedor img {
+  width: 210px;
+  height: 210px;
+  display: block;
+}
+
+.qr-texto {
+  color: #ddd;
+  margin: 12px 0 20px;
+}
+
+footer {
+  background: #050609;
+  text-align: center;
+  padding: 30px 15px;
+  color: #999;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  header { justify-content: center; text-align: center; }
+  nav { width: 100%; }
+  .hero { padding: 80px 15px; }
+  section { padding: 48px 5%; }
 }
 </style>
 </head>
@@ -161,86 +268,106 @@ footer {
 
 <header>
   <div class="logo">EMBLEMAS <span>GT</span></div>
+
   <nav>
     <a href="#inicio">Inicio</a>
     <a href="#marcas">Marcas</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#contacto">Mi WhatsApp</a>
   </nav>
 </header>
 
 <div class="hero" id="inicio">
   <h1>EMBLEMAS <span>GT</span></h1>
   <p>Emblemas automotrices para darle identidad a tu vehículo.</p>
-  <a href="#marcas" class="btn">EXPLORAR MARCAS</a>
+  <a href="#marcas" class="btn">VER CATÁLOGO</a>
 </div>
 
 <section id="marcas">
   <h2>ENCUENTRA TU MARCA</h2>
 
   <div class="busqueda">
-    <input
-      type="search"
-      id="buscar"
-      placeholder="Buscar marca de vehículo..."
-      oninput="filtrarMarcas()">
+    <input type="search" id="buscar"
+    placeholder="Buscar marca..."
+    oninput="filtrarMarcas()">
   </div>
 
   <div class="marcas" id="listaMarcas"></div>
 </section>
 
 <section class="catalogo oculto" id="catalogo">
-  <h2>EMBLEMAS DISPONIBLES</h2>
-  <h3 id="marcaSeleccionada"></h3>
-  <p>Consulta por disponibilidad y precios.</p>
-  <button class="btn" onclick="consultarMarca()">
-    CONSULTAR POR WHATSAPP
-  </button>
+  <h2>CATÁLOGO DE EMBLEMAS</h2>
+  <div id="nombreMarca"></div>
+
+  <p class="descripcion">
+    Selecciona tu modelo y consulta disponibilidad.
+  </p>
+
+  <div class="productos" id="listaProductos"></div>
 </section>
 
+<!-- MI NUMERO Y CODIGO QR -->
+
 <section class="contacto" id="contacto">
-  <h2>¿BUSCAS UN EMBLEMA?</h2>
-  <p>Escríbenos para consultar disponibilidad.</p>
-  <button class="btn" onclick="consultarGeneral()">
-    CONTACTAR
-  </button>
+
+  <h2>CONTACTO DIRECTO</h2>
+
+  <p class="subtitulo">
+    Escanea el código QR o guarda nuestro número.
+  </p>
+
+  <div class="telefono">
+    +502 4739-3340
+  </div>
+
+  <div class="qr-contenedor">
+    <img
+      src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fwa.me%2F50247393340"
+      alt="Código QR de WhatsApp">
+  </div>
+
+  <p class="qr-texto">
+    ESCANEA PARA ABRIR WHATSAPP
+  </p>
+
 </section>
 
 <footer>
-  © 2026 EMBLEMAS GT. Todos los derechos reservados.
-  <br><br>
-  Guatemala 🇬🇹
+  <strong>EMBLEMAS GT</strong>
+  <br>
+  Tienda automotriz · Guatemala 🇬🇹
+  <br>
+  © 2026 Todos los derechos reservados.
 </footer>
 
 <script>
-const marcas = [
-"Toyota",
-"Honda",
-"Nissan",
-"Mazda",
-"Mitsubishi",
-"Hyundai",
-"Kia",
-"Ford",
-"Chevrolet",
-"Volkswagen",
-"BMW",
-"Mercedes-Benz",
-"Audi",
-"Lexus",
-"Subaru",
-"Suzuki",
-"Jeep",
-"Porsche",
-"Isuzu",
-"Renault",
-"Peugeot",
-"Volvo",
-"Dodge"
-];
-
-let marcaActual = "";
 
 const telefono = "50247393340";
+
+const catalogo = {
+  "Toyota": ["Corolla","Hilux","RAV4","Yaris","Land Cruiser"],
+  "Honda": ["Civic","Accord","CR-V","HR-V","Fit"],
+  "Nissan": ["Sentra","Versa","Frontier","X-Trail","Altima"],
+  "Mazda": ["Mazda 2","Mazda 3","Mazda 6","CX-5","CX-30"],
+  "Mitsubishi": ["Lancer","L200","Montero","Outlander","ASX"],
+  "Hyundai": ["Accent","Elantra","Tucson","Santa Fe","Kona"],
+  "Kia": ["Rio","Sportage","Sorento","Forte","Seltos"],
+  "Ford": ["Ranger","Mustang","Escape","Explorer","F-150"],
+  "Chevrolet": ["Spark","Cruze","Tracker","Colorado","Tahoe"],
+  "Volkswagen": ["Golf","Jetta","Tiguan","Polo","Amarok"],
+  "BMW": ["Serie 3","Serie 5","X3","X5","X1"],
+  "Mercedes-Benz": ["Clase C","Clase E","GLC","GLE","Clase A"],
+  "Audi": ["A3","A4","A6","Q3","Q5"],
+  "Lexus": ["IS","ES","RX","NX","GX"],
+  "Subaru": ["Impreza","Forester","Outback","XV","WRX"],
+  "Suzuki": ["Swift","Vitara","Jimny","Baleno","Celerio"],
+  "Jeep": ["Wrangler","Cherokee","Compass","Grand Cherokee","Renegade"],
+  "Porsche": ["911","Cayenne","Macan","Panamera","Taycan"],
+  "Isuzu": ["D-Max","MU-X","N-Series","F-Series"],
+  "Renault": ["Clio","Duster","Kwid","Logan","Captur"],
+  "Peugeot": ["208","2008","3008","5008","Partner"],
+  "Volvo": ["XC40","XC60","XC90","S60","S90"],
+  "Dodge": ["Charger","Challenger","Durango","Journey","RAM"]
+};
 
 function mostrarMarcas(lista) {
   const contenedor = document.getElementById("listaMarcas");
@@ -258,7 +385,7 @@ function mostrarMarcas(lista) {
 function filtrarMarcas() {
   const texto = document.getElementById("buscar").value.toLowerCase();
 
-  const filtradas = marcas.filter(marca =>
+  const filtradas = Object.keys(catalogo).filter(marca =>
     marca.toLowerCase().includes(texto)
   );
 
@@ -266,38 +393,57 @@ function filtrarMarcas() {
 }
 
 function seleccionarMarca(marca) {
-  marcaActual = marca;
+  document.getElementById("nombreMarca").textContent = marca;
 
-  document.getElementById("marcaSeleccionada").textContent = marca;
+  const contenedor = document.getElementById("listaProductos");
+  contenedor.innerHTML = "";
+
+  catalogo[marca].forEach(modelo => {
+    const producto = document.createElement("article");
+    producto.className = "producto";
+
+    const imagen = document.createElement("img");
+    imagen.alt = marca + " " + modelo;
+    imagen.loading = "lazy";
+
+    imagen.src = "https://loremflickr.com/600/400/" +
+      encodeURIComponent(marca + "," + modelo + ",car");
+
+    imagen.onerror = () => {
+      imagen.src = "https://placehold.co/600x400/222222/ffffff?text=" +
+        encodeURIComponent(marca + " " + modelo);
+    };
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = marca + " " + modelo;
+
+    const texto = document.createElement("p");
+    texto.textContent = "Consulta disponibilidad y precio.";
+
+    const boton = document.createElement("a");
+    boton.className = "btn";
+    boton.textContent = "ESTOY INTERESADO";
+    boton.target = "_blank";
+    boton.rel = "noopener";
+    boton.href = "https://wa.me/" + telefono +
+      "?text=" + encodeURIComponent(
+        "Hola, estoy interesado en un emblema para " +
+        marca + " " + modelo + "."
+      );
+
+    producto.append(imagen, titulo, texto, boton);
+    contenedor.appendChild(producto);
+  });
+
   document.getElementById("catalogo").classList.remove("oculto");
 
-  document.getElementById("catalogo")
-    .scrollIntoView({behavior:"smooth"});
+  document.getElementById("catalogo").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function consultarMarca() {
-  const mensaje = encodeURIComponent(
-    "Hola, quiero consultar sobre emblemas de " + marcaActual
-  );
+mostrarMarcas(Object.keys(catalogo));
 
-  window.open(
-    "https://wa.me/" + telefono + "?text=" + mensaje,
-    "_blank"
-  );
-}
-
-function consultarGeneral() {
-  const mensaje = encodeURIComponent(
-    "Hola, quiero información sobre los emblemas disponibles."
-  );
-
-  window.open(
-    "https://wa.me/" + telefono + "?text=" + mensaje,
-    "_blank"
-  );
-}
-
-mostrarMarcas(marcas);
 </script>
 
 </body>
